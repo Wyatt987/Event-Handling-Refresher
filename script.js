@@ -7,18 +7,34 @@ function render (html) {
    Demo 1: Click (counter)
 -------------------------------- */
 let clickCount = 0
-
+document.getElementById('btnClick').addEventListener('click', () => {
+   clickCount++
+   render(`Clicked <strong><u>${clickCount}</u></strong> times`)
+})
 
 /* --------------------------------------
    Demo 2: Double-click (toggle highlight)
 --------------------------------------- */
+const dblClickCard = document.getElementById('dblCard')
 
+dblClickCard.addEventListener('dblclick', () => {
+   dblClickCard.classList.toggle('activated')
+
+   const state = dblClickCard.classList.contains('activated') ? 'ON' : 'OFF'
+   render(`Double Click is now ${state}`)
+}
+
+)
 
 /* --------------------------------
    Demo 3: Keypress (show key/code)
 --------------------------------- */
-
-
+const kbKey = document.getElementById('kbKey')
+const kbCode = document.getElementById('kbCode')
+document.addEventListener('keydown', e => {
+   kbKey.textContent = e.key === ' ' ? ('space') : e.key
+   kbCode.textContent = e.code
+})
 /* ----------------------------------------
    Demo 4: Show Time (12-hour format + day)
 ----------------------------------------- */
@@ -29,7 +45,27 @@ let clickCount = 0
 -------------------------- */
 document.getElementById('btnClear').addEventListener('click', () => {
   render('<span class="text-secondary">Output cleared.</span>')
+   clickCount = 0
 })
+
+/*option A */
+const btnHover = document.getElementById('btnHover')
+let hoverCount = 0
+btnHover.addEventListener( 'mouseenter', () => {
+   btnHover.classList.add('color-change')
+   hoverCount++
+})
+btnHover.addEventListener( 'mouseleave', () => {
+   render(`Hovered <strong><u> ${hoverCount} times!`)
+})
+
+
+
+
+
+
+
+
 
 /* =================================================
    🔥 Event Listeners Challenge (Pick ONE to complete)
